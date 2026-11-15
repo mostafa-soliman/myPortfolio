@@ -56,7 +56,7 @@ Personal portfolio of **Mostafa Soliman Fadali** — React Native & Android Deve
 - **Marquee** — infinite tech strip (paused under `prefers-reduced-motion`).
 - **About + Skills** — short bio and a 4‑group skill grid (React Native, Native Android, Web, Tools).
 - **Experience** — three dated roles as bordered rows.
-- **Projects** — numbered accordion rendered from `scripts/data/projects.js` (6 projects) with `aria-expanded`/`aria-controls`.
+- **Projects** — numbered accordion rendered from `scripts/data/projects.js` (7 projects) with `aria-expanded`/`aria-controls`.
 - **Contact** — headline, social links (from `links.js`) and the form.
 - **Footer** — © line with a dynamically filled year.
 
@@ -98,14 +98,14 @@ myPortfolio/
 │   ├── cv/                    # Mostafa_Soliman_ReactNative_CV.pdf
 │   ├── logo/                  # favicon.svg (original sources gitignored)
 │   ├── profile/               # photo.webp / photo.png (originals gitignored)
-│   ├── projects/              # published WebP screenshots (20 files)
+│   ├── projects/              # published WebP screenshots (30 files)
 │   └── projects-original/     # full-res JPGs — NOT committed, not published
 ├── scripts/
 │   ├── main.js                # entry point: wires every module's init()
 │   ├── data/
 │   │   ├── config.js          # contact provider + keys + feature flags
 │   │   ├── links.js           # GitHub / LinkedIn / WhatsApp / email / CV …
-│   │   └── projects.js        # the 8-project catalogue
+│   │   └── projects.js        # the 7-project catalogue
 │   ├── i18n/
 │   │   ├── en.js              # every English string
 │   │   └── ar.js              # every Arabic string
@@ -220,16 +220,30 @@ Open `tools/responsive-test.html` — it loads the site in 360 / 820 / 1024 / 19
    ```js
    {
      id: "myapp",
-     title: "My App",
-     role: "React Native Developer",        // "" to hide
+     title: "My App",                        // string or { en, ar }
+     role: "React Native Developer",         // string or { en, ar }, "" to hide
      description: { en: "…", ar: "…" },
      tech: ["React Native", "Expo"],
-     period: "Jan 2026 — Present",          // "" to hide
-     status: "live",                        // "live" | "dev" | "web" | ""
+     period: "Jan 2026 — Present",           // "" to hide
+     status: "live",                         // "live" | "dev" | "web" | "beta" | ""
      images: ["assets/projects/myapp-1.webp", "assets/projects/myapp-2.webp"],
      links: { appStore: "", playStore: "", site: "", repo: "" }, // empty = hidden
-     blur: false,                           // true until the client approves
+     blur: false,                            // true until the client approves
    },
+   ```
+
+   Optional fields — absent = nothing renders:
+
+   ```js
+   type: "freelance",                        // extra badge key from the i18n dictionaries
+   tagline: { en: "…", ar: "…" },            // one-line hook above the description
+   details: { en: "…", ar: "…" },            // long description in the expanded body
+   features: {                               // "Key features" bulleted list
+     label: { en: "Key features:", ar: "…" },
+     items: { en: ["…"], ar: ["…"] },
+   },
+   platforms: "Android & iOS",               // appended to the role · period line
+   alt: { en: "… screenshot {n}", ar: "… لقطة شاشة {n}" }, // overrides the shared shotAlt wording
    ```
 
 4. Done — the accordion row, gallery, lightbox, badges and buttons are generated automatically. Translated labels (`live`, `store`, `shotAlt`, …) already exist in both dictionaries.

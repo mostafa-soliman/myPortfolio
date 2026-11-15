@@ -5,7 +5,7 @@
  * Shot data is read from the DOM (data-src / data-alt) so no registry has to
  * stay in sync with the accordion re-renders.
  */
-import { t } from "./i18n.js";
+import { t, pick } from "./i18n.js";
 
 const SHOT_W = 132;
 const SHOT_H = 264;
@@ -36,9 +36,13 @@ export function renderShots(project) {
 
   const buttons = project.images
     .map((src, i) => {
-      const alt = t("shotAlt")
-        .replace("{n}", String(i + 1))
-        .replace("{title}", project.title);
+      // a project may supply its own {n} template; otherwise the shared
+      // translated "Screenshot {n} of {title}" wording is used
+      const alt = project.alt
+        ? pick(project.alt).replace("{n}", String(i + 1))
+        : t("shotAlt")
+            .replace("{n}", String(i + 1))
+            .replace("{title}", pick(project.title));
       const safeAlt = escapeAttr(alt);
       return `
         <button class="shot" type="button" data-shot

@@ -68,6 +68,8 @@ export default {
   live: "Live",
   dev: "In development",
   web: "Web",
+  freelance: "Freelance",
+  beta: "In beta testing",
   store: "App Store",
   play: "Google Play",
   site: "Website",

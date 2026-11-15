@@ -4,7 +4,7 @@
  * and closing is done in place so focus and scroll position survive.
  */
 import { projects, LINK_LABELS } from "../data/projects.js";
-import { getLang, t, onLangChange } from "./i18n.js";
+import { getLang, t, pick, onLangChange } from "./i18n.js";
 import { renderShots } from "./gallery.js";
 
 /** @type {string} */
@@ -39,22 +39,44 @@ function projectLinks(project) {
 }
 
 function body(project) {
-  const lang = getLang();
-  const description =
-    (project.description && (project.description[lang] || project.description.en)) || "";
-  const badge = project.status
-    ? `<span class="badge">${esc(t(project.status))}</span>`
-    : "";
-  const extra = [project.role, project.period].filter(Boolean).join(" · ");
+  const description = pick(project.description);
+  const tagline = pick(project.tagline);
+  const details = pick(project.details);
+  const badges = [project.type, project.status]
+    .filter(Boolean)
+    .map((key) => `<span class="badge">${esc(t(key))}</span>`)
+    .join("");
+  const extra = [pick(project.role), project.period, project.platforms]
+    .filter(Boolean)
+    .join(" · ");
 
   return `
     <div class="project__body" id="p-${esc(project.id)}-body">
-      <p class="project__desc">${badge}${esc(description)}</p>
+      ${tagline ? `<p class="project__desc">${esc(tagline)}</p>` : ""}
+      <p class="project__desc">${badges}${esc(description)}</p>
+      ${details ? `<p class="project__desc">${esc(details)}</p>` : ""}
+      ${featureList(project)}
       <p class="project__meta">${esc(techLine(project))}</p>
       ${extra ? `<p class="project__meta">${esc(extra)}</p>` : ""}
       ${renderShots(project)}
       ${projectLinks(project)}
     </div>`;
+}
+
+/**
+ * Optional bulleted feature list; renders nothing when the project has none.
+ * @param {import("../data/projects.js").projects[number]} project
+ * @returns {string} HTML
+ */
+function featureList(project) {
+  const list = project.features;
+  if (!list) return "";
+  const items = list.items[getLang()] || list.items.en || [];
+  return `
+      <p class="project__desc"><strong>${esc(pick(list.label))}</strong></p>
+      <ul class="project__features">${items
+        .map((item) => `<li>${esc(item)}</li>`)
+        .join("")}</ul>`;
 }
 
 function row(project, i) {
@@ -68,7 +90,7 @@ function row(project, i) {
                 aria-expanded="${isOpen}"
                 aria-controls="p-${esc(project.id)}-body">
           <span class="project__num">${num}</span>
-          <span class="project__title">${esc(project.title)}</span>
+          <span class="project__title">${esc(pick(project.title))}</span>
           <span class="project__tech">${esc(techLine(project))}</span>
           <span class="project__toggle" aria-hidden="true">+</span>
         </button>

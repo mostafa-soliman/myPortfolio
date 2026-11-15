@@ -33,6 +33,18 @@ export function t(key) {
 }
 
 /**
+ * Resolve a copy field that is either language-neutral (a plain string, e.g.
+ * a tech tag or a period) or a per-language pair like { en, ar } — used by
+ * project titles, roles, descriptions and screenshot alt text.
+ * @param {string|{en?: string, ar?: string}|null|undefined} value
+ * @returns {string}
+ */
+export function pick(value) {
+  if (value && typeof value === "object") return value[lang] || value.en || "";
+  return value == null ? "" : String(value);
+}
+
+/**
  * Subscribe to language changes.
  * @param {(lang: string) => void} fn
  * @returns {() => void} unsubscribe

@@ -68,6 +68,8 @@ export default {
   live: "منشور",
   dev: "قيد التطوير",
   web: "Web",
+  freelance: "عمل حر",
+  beta: "في اختبار تجريبي",
   store: "App Store",
   play: "Google Play",
   site: "الموقع",
