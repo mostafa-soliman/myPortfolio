@@ -5,9 +5,10 @@
  */
 export default {
   /* --- document metadata --- */
-  metaTitle: "Mostafa Soliman Fadali — React Native & Android Developer",
+  metaTitle:
+    "Mostafa Soliman Fadali — React Native Developer | Mobile Application Developer",
   metaDescription:
-    "Portfolio of Mostafa Soliman Fadali, a mobile developer in Cairo building production React Native (Expo, TypeScript) apps for the Saudi market and native Android apps with Kotlin.",
+    "Portfolio of Mostafa Soliman Fadali, React Native Developer | Mobile Application Developer in El-Qurein, Sharqia, Egypt, building production cross-platform applications for the Saudi market using React Native, Expo, and TypeScript.",
 
   /* --- accessibility / chrome --- */
   skip: "Skip to content",
@@ -31,17 +32,17 @@ export default {
   contact: "Contact",
 
   /* --- hero --- */
-  avail: "Open to freelance & full-time",
+  avail: "Open to remote work, relocation to Cairo, and travel",
   name: "Mostafa<br>Fadali<em>.</em>",
-  role: "React Native Developer",
-  lead: "I build production mobile apps, cross-platform with React Native and native with Kotlin, with clean code and dependable APIs.",
+  role: "React Native Developer | Mobile Application Developer",
+  lead: "Mobile Application Developer with more than 3 years of professional mobile development overall, including more than 1 year of professional React Native experience building production cross-platform applications for the Saudi market using React Native, Expo, and TypeScript.",
   cv: "Download CV",
   cvAria: "Download CV (PDF, opens in a new tab)",
   talk: "Contact me",
   d1: "Focus",
   d2: "Based in",
   d3: "Core stack",
-  loc: "Cairo, Egypt",
+  loc: "El-Qurein, Sharqia, Egypt",
   s1: "iOS downloads (FLOD, 90 days)",
   s2: "Years of experience",
   s3: "Platforms: Android & iOS",
@@ -53,15 +54,20 @@ export default {
 
   /* --- about --- */
   aboutp:
-    "I’m a mobile developer specializing in React Native and native Android. Over the past year I’ve built subscription, payment and release workflows for production apps serving the Saudi market, following two years of native Android development with Kotlin and Jetpack Compose.",
+    "Mobile Application Developer with more than 3 years of professional mobile development overall, including more than 1 year of professional React Native experience building production cross-platform applications for the Saudi market using React Native, Expo, and TypeScript, including end-to-end subscription and payment workflows and Android/iOS build and deployment. Previous professional experience in native Android development with Kotlin, Jetpack Compose, and MVVM, along with web front-end experience using AngularJS and JavaScript. Skilled in API integration, reusable component architecture, React Hooks, and building clean, maintainable mobile applications within Agile teams.",
+  edu: "Education: Bachelor of Engineering – Computer and Systems Engineering, Zagazig University, Zagazig, Egypt (2015 – 2021).",
+  langs: "Languages: Arabic — Native · English — Technical working proficiency; basic spoken English.",
 
   /* --- experience --- */
   now: "Present",
-  e1: "Subscription flows: plans, branches, payment summary and freezing.",
-  e2: "Shipped releases to Google Play and the App Store.",
-  e3: "Expo Router, Reanimated, RTL and localization.",
-  e4: "Native Android with Kotlin, Jetpack Compose and MVVM.",
-  e5: "Improved the Prophets Call website (HTML, CSS, AngularJS).",
+  t1: "Built TAMS Requester & TAMS Field (Expo monorepo, shared API layer), now being published on Google Play.",
+  t2: "Interactive map, QR scanning, persistent photo upload queue, Arabic/English RTL in both apps.",
+  e1: "End-to-end subscription flows: plan selection, package details, branches, starting date, payment summary and freezing.",
+  e2: "Managed FLOD production releases on Google Play and the App Store during the project.",
+  e3: "React Native, Expo, TypeScript, Expo Router, Reanimated, RTL localization.",
+  e6: "Native Android development alongside full-time responsibilities.",
+  e4: "Native Android with Kotlin, Jetpack Compose and MVVM: Mini Market and Hajj Platform.",
+  e5: "Enhanced and debugged the Prophets Call website (HTML, CSS, AngularJS).",
 
   /* --- projects --- */
   proj: "Selected work",
@@ -69,6 +75,10 @@ export default {
   dev: "In development",
   web: "Web",
   freelance: "Freelance",
+  volunteer: "Volunteer",
+  finalStage: "Final stage",
+  publishing: "Now being published on Google Play",
+  previousAndroid: "Previous Android work",
   beta: "In beta testing",
   store: "App Store",
   play: "Google Play",

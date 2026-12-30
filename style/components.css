@@ -287,6 +287,11 @@
   font-size: 1.15rem;
 }
 
+.about__meta {
+  color: var(--mu);
+  margin: 18px 0 0;
+}
+
 .skills__item h3 {
   margin: 0 0 4px;
   font-size: 0.78rem;
@@ -337,6 +342,14 @@
 
 .project:last-child {
   border-bottom: var(--hairline);
+}
+
+.projects__group {
+  margin: 52px 0 4px;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--mu);
 }
 
 .project__heading {

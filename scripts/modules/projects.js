@@ -102,7 +102,17 @@ function row(project, i) {
 function render() {
   const root = document.getElementById("projectList");
   if (!root) return;
-  root.innerHTML = projects.map(row).join("");
+  let seenPrevious = false;
+  root.innerHTML = projects
+    .map((project, i) => {
+      const heading =
+        project.section === "previous" && !seenPrevious
+          ? `<h3 class="projects__group">${esc(t("previousAndroid"))}</h3>`
+          : "";
+      if (project.section === "previous") seenPrevious = true;
+      return heading + row(project, i);
+    })
+    .join("");
 }
 
 /**

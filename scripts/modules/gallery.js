@@ -38,11 +38,14 @@ export function renderShots(project) {
     .map((src, i) => {
       // a project may supply its own {n} template; otherwise the shared
       // translated "Screenshot {n} of {title}" wording is used
-      const alt = project.alt
-        ? pick(project.alt).replace("{n}", String(i + 1))
-        : t("shotAlt")
-            .replace("{n}", String(i + 1))
-            .replace("{title}", pick(project.title));
+      const alt =
+        project.alts && project.alts[i]
+          ? pick(project.alts[i])
+          : project.alt
+            ? pick(project.alt).replace("{n}", String(i + 1))
+            : t("shotAlt")
+                .replace("{n}", String(i + 1))
+                .replace("{title}", pick(project.title));
       const safeAlt = escapeAttr(alt);
       return `
         <button class="shot" type="button" data-shot

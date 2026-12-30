@@ -65,7 +65,7 @@ Personal portfolio of **Mostafa Soliman Fadali** — React Native & Android Deve
 - Each project row toggles open/closed in place (only one open at a time), so focus and scroll position survive.
 - Screenshots render inside CSS **device frames** (`loading="lazy"`, translated `alt`); projects without screenshots simply show no gallery.
 - **Lightbox:** click a screenshot to zoom — `Esc` to close, ◀/▶ to navigate (arrow meaning flips in RTL), focus trapped inside the dialog, focus restored to the trigger on close, background scroll locked.
-- Projects marked `blur: true` (TAMS) show softened screenshots plus a "pending client approval" note.
+- Projects marked `blur: true` show softened screenshots plus a "pending client approval" note (currently none; the TAMS screenshots use demo/test data).
 - Store/website buttons render **only** when the project has that link.
 
 ### Contact Form (no backend)
@@ -277,7 +277,7 @@ Or connect the GitHub repo in [vercel.com/new](https://vercel.com/new) with **Fr
 
 ## Author
 
-Implemented by **Mostafa Soliman Fadali** — React Native & Android Developer, Cairo, Egypt.
+Implemented by **Mostafa Soliman Fadali** — React Native Developer | Mobile Application Developer, El-Qurein, Sharqia, Egypt.
 
 - GitHub: [github.com/mostafa-soliman](https://github.com/mostafa-soliman)
 - LinkedIn: [linkedin.com/in/mostafa-soliman-fadali](https://www.linkedin.com/in/mostafa-soliman-fadali)
